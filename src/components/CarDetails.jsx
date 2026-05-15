@@ -15,7 +15,6 @@ const CarDetails = () => {
   const { id } = useParams();
   const [activeTab, setActiveTab] = useState('specs');
 
-  // Find the car in the array by ID (useParams gives a string, so we convert it)
   const car = carsData.find(c => c.id === parseInt(id));
 
   if (!car) {
@@ -31,7 +30,8 @@ const CarDetails = () => {
 
   return (
     <main className="main">
-      <section className="car-details" style={{ padding: '50px 0', paddingBottom: '100px' }}>
+      {/* ТУТ Я ЗМІНИВ paddingTop на 120px */}
+      <section className="car-details" style={{ paddingTop: '120px', paddingBottom: '100px' }}>
         <div className="container">
           <Link to="/new-cars" style={{ display: 'inline-block', marginBottom: '30px', color: '#151515', textDecoration: 'none', fontWeight: 'bold' }}>
             &larr; Back to Inventory
@@ -39,14 +39,12 @@ const CarDetails = () => {
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '50px' }}>
             
-            {/* Left Column: Image */}
             <div style={{ flex: '1 1 500px' }}>
               <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
                 <img src={car.image} alt={car.title} style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
               </div>
             </div>
 
-            {/* Right Column: Info & Tabs */}
             <div style={{ flex: '1 1 400px' }}>
               <h1 className="section-title" style={{ paddingBottom: '10px', margin: '0' }}>{car.title}</h1>
               <div style={{ display: 'flex', alignItems: 'flex-end', gap: '20px', marginBottom: '40px' }}>
@@ -54,7 +52,6 @@ const CarDetails = () => {
                 <p style={{ fontSize: '18px', color: '#0066FF', fontWeight: 'bold', margin: 0 }}>{car.priceMonthly}</p>
               </div>
 
-              {/* Tabs Navigation */}
               <div style={{ display: 'flex', borderBottom: '2px solid #E5E5E5', marginBottom: '30px' }}>
                 <button 
                   onClick={() => setActiveTab('specs')}
@@ -106,7 +103,6 @@ const CarDetails = () => {
                 </button>
               </div>
 
-              {/* Tabs Content Area */}
               <div style={{ minHeight: '200px' }}>
                 {activeTab === 'specs' && (
                   <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>

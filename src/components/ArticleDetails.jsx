@@ -47,14 +47,13 @@ const ArticleDetails = () => {
     <main className="main" style={{ backgroundColor: '#fff' }}>
       <article style={{ paddingBottom: '100px' }}>
         
-        {/* Контейнер тепер обгортає ВСЕ, включаючи картинку */}
-        <div className="container" style={{ maxWidth: '900px', margin: '0 auto', paddingTop: '40px' }}>
+        {/* ТУТ Я ЗБІЛЬШИВ paddingTop до 120px */}
+        <div className="container" style={{ maxWidth: '900px', margin: '0 auto', paddingTop: '120px' }}>
           
           <Link to="/new-cars" style={{ color: '#0066FF', textDecoration: 'none', fontWeight: 'bold', display: 'inline-block', marginBottom: '25px' }}>
             &larr; Back to Catalog
           </Link>
 
-          {/* ЗАГОЛОВОК ТЕПЕР ВГОРІ */}
           <h1 className="section-title" style={{ 
             fontSize: '42px', 
             lineHeight: '1.2', 
@@ -65,10 +64,9 @@ const ArticleDetails = () => {
             {article.title}
           </h1>
 
-          {/* КАРТИНКА: тепер вона всередині контейнера і має ідеальні пропорції */}
           <div style={{ 
             width: '100%', 
-            aspectRatio: '16 / 9', // Це сучасний стандарт, щоб картинка не "пливла"
+            aspectRatio: '16 / 9',
             overflow: 'hidden', 
             borderRadius: '15px',
             boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
@@ -86,7 +84,6 @@ const ArticleDetails = () => {
             />
           </div>
 
-          {/* ТЕКСТ СТАТТІ */}
           <div style={{ fontSize: '18px', color: '#333', lineHeight: '1.8' }}>
             <section style={{ marginBottom: '40px' }}>
               <h2 style={{ fontSize: '24px', fontWeight: 'bold', marginBottom: '15px', color: '#151515' }}>Introduction</h2>
